@@ -55,7 +55,8 @@ export default defineConfig(
     },
   },
   ...obsidianmd.configs.recommended,
-  sonarjs.configs.recommended,
+  // Obsidian also lints LICENSE and manifest.json with non-JS parsers.
+  { ...sonarjs.configs.recommended, files: ['**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}'] },
   {
     files: ['**/*.ts'],
     rules: {
