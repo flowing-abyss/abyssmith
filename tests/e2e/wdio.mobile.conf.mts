@@ -33,6 +33,9 @@ if (env['CI']) {
 export const config: WebdriverIO.Config = {
   runner: 'local',
   framework: 'mocha',
+  // The headless Android emulator needs no X server. Ubuntu 26.04's
+  // xvfb-run closes WDIO 9.32's worker IPC channel (webdriverio#16180).
+  autoXvfb: false,
 
   // Resolved relative to this config file's own directory (tests/e2e/), not the cwd
   // it's invoked from.
